@@ -1,26 +1,36 @@
 {
-  const $ = id => document.getElementById(id);
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  // ---- the bosses
+  // ---- the bosses: first he says something, then one sees what he does
   const bosses = [
-    ['metronome', 'The Metronome', 'Rushes ahead, rewinds, and plays a part of the song backwards.'],
-    ['warden', 'The Warden', 'Closes the playfield around you, bit by bit.'],
-    ['who1', '???', 'Somewhere in the Crystal Cave.'],
-    ['linger', 'The Linger', 'Makes you play passages again, mirrored and upside down.'],
-    ['who2', '???', 'Somewhere in the Ash Garden.'],
-    ['who3', '???', 'Deeper in the Ash Garden.'],
-    ['wind', 'The Wind', 'Raises the approach rate from 8.5 to 10.3 while you play.'],
-    ['who4', '???', 'You will find out at the top.'],
+    ['metronome', 'The Metronome', 'Stops the song, turns it back and makes you play the part again.', 'Nobody is waiting for you up there. I am.', 'Dictate - Treason, mapped by Realazy'],
+    ['warden', 'The Warden', 'Closes the gate bit by bit, and the playfield gets as narrow as the gap.', 'I hear nothing. And neither do you.', 'Dictate - Treason, mapped by Realazy'],
+    ['linger', 'The Linger', 'Repeats what you have just played, mirrored or upside down.', 'And if there is nobody up there? Nobody up there?', 'ABSOLUTE CASTAWAY - Mukyuu Meiyaku, mapped by AirinCat'],
+    ['wind', 'The Wind', 'Raises the approach rate the whole song long, up to 10.3, and leans the map from side to side.', 'I know you. I have blown you out once before.', 'AKI AKANE - Hanabira, mapped by LunarBlossom'],
   ];
+  const clip = $('clip'), meet = $('meet'), stage = $('stage');
+  let wait, seen = false;
 
-  for (const [key, name, does] of bosses) {
+  const start = () => { meet.classList.add('gone'); clip.play().catch(() => clip.controls = true); };
+  const begin = () => {
+    clearTimeout(wait);
+    if (!seen) return;
+    clip.preload = 'auto';
+    if (calm) { clip.controls = true; wait = setTimeout(() => meet.classList.add('gone'), 3200); return; }
+    wait = setTimeout(() => clip.readyState > 2 ? start() : clip.addEventListener('canplay', start, { once: true }), 2600);
+  };
+
+  for (const [key, name, does, says, map] of bosses) {
     const b = document.createElement('button'), i = new Image();
-    i.src = `pictures/face-${key}.png`; i.alt = '';
-    b.append(i, name); b.id = 'pick-' + key; b.setAttribute('role', 'tab');
+    i.src = `pictures/face-${key}.png`; i.alt = ''; i.width = i.height = 52;
+    b.append(i, name); b.setAttribute('role', 'tab');
     b.onclick = () => {
       for (const o of $('picker').children) { o.setAttribute('aria-selected', o === b); o.tabIndex = o === b ? 0 : -1; }
-      $('stage').src = `pictures/boss-${key}.webp`; $('stage').alt = name;
-      $('who').textContent = name; $('does').textContent = does;
+      clip.removeEventListener('canplay', start); clip.pause();
+      clip.poster = `pictures/still-${key}.webp`; clip.src = `clips/${key}.mp4`; clip.setAttribute('aria-label', `A fight against ${name}`);
+      $('portrait').src = `pictures/meet-${key}.webp`; $('portrait').alt = name;
+      $('says').textContent = says; $('does').innerHTML = `<strong>${name}</strong>${does}`; $('map').textContent = map;
+      meet.classList.remove('gone'); begin();
     };
     $('picker').append(b);
   }
@@ -32,6 +42,42 @@
     to.focus(); to.click();
   };
   $('picker').firstChild.click();
+  // nothing is loaded or plays before somebody looks at it
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !seen) { seen = true; begin(); }
+    else if (meet.classList.contains('gone') && !calm) e.isIntersecting ? clip.play().catch(() => {}) : clip.pause();
+  }, { threshold: .35 }).observe(stage);
+
+  // ---- her half of the song: three notes. The fourth ring closes, and nothing comes from her
+  const sound = {}, lumi = $('lumi'), ring = $('ring'), say = $('say'), hint = $('hint');
+  const later = (s, f) => setTimeout(f, s * 1000);
+  const play = n => { const a = sound[n]; if (!a) return; a.currentTime = 0; a.play().catch(() => {}); };
+  let step = 0;
+
+  const speak = (who, text) => { say.className = 'say ' + who; say.textContent = text; };
+  const pulse = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); };
+
+  lumi.onclick = () => {
+    if (step > 3) return;
+    if (!step) for (const n of ['one', 'two', 'three', 'answer']) { sound[n] ??= new Audio(`sounds/${n}.mp3`); sound[n].preload = 'auto'; }
+    if (step < 3) {
+      play(['one', 'two', 'three'][step]); pulse(lumi, 'sings'); step++;
+      hint.textContent = ['', 'Again.', 'And again.', 'Once more.'][step];
+      return;
+    }
+
+    // she does not know how it goes on
+    step = 4; pulse(lumi, 'silent'); lumi.classList.add('done'); hint.classList.add('off');
+    later(1.6, () => { play('answer'); pulse(ring, 'calls'); });
+    later(5.6, () => speak('lumi', 'Do you hear that?'));
+    later(8, () => speak('pip', 'Hear what?'));
+    later(10.2, () => speak('lumi', 'Somebody up there is singing the rest.'));
+    later(13.6, () => speak('pip', "I don't hear anything."));
+    later(17, () => {
+      say.textContent = ''; step = 0; lumi.classList.remove('done', 'silent', 'sings'); hint.textContent = 'Touch Lumi. With sound.'; hint.classList.remove('off');
+      document.body.classList.add('heard'); // whoever goes back to the top now sees it too
+    });
+  };
 
   // ---- asleep and awake
   $('light').oninput = e => e.target.parentNode.style.setProperty('--at', e.target.value + '%');
@@ -55,7 +101,7 @@
     setTimeout(() => e.target.textContent = 'Copy', 1600);
   };
 
-  // ---- As long as nothing is released, the page says so. The first release on GitHub turns every "Coming soon" into the download, by itself.
+  // ---- As long as nothing is released, the page says so. The first release on GitHub turns every "Tell me when it's out" into the download, by itself.
   fetch('https://api.github.com/repos/Parato/lumikiai/releases/latest').then(r => r.ok ? r.json() : null).then(r => {
     const file = r?.assets?.find(a => a.name === 'osu.Game.Rulesets.Lumikiai.dll');
     if (!file) return;

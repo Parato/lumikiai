@@ -1,16 +1,18 @@
 <a href="https://parato.github.io/lumikiai/"><img src="docs/pictures/title.webp" width="100%" alt="Lumikiai. Coming soon, for osu!lazer."></a>
 
-**A pixel-art campaign for osu!lazer.** Four worlds, eight boss fights, and every level is a real osu! map.
+**A story campaign you play inside osu!lazer.** Real osu! maps, and eight bosses who won't leave them alone.
+
+Lumi knows only half of her song. Every evening, somebody up on the mountain sings the rest of it. Pip sits right next to her and hears nothing. One of them must be wrong, so Lumi goes up to find out.
 
 ### [Open the website](https://parato.github.io/lumikiai/)
 
 Free · Windows and Linux · **not released yet**
 
-<img src="docs/pictures/play-linger.webp" width="49%" alt="A boss fight: The Linger watches from behind the circles"> <img src="docs/pictures/play-warden.webp" width="49%" alt="A boss fight: The Warden, a gate with eyes and arms">
+<img src="docs/pictures/still-linger.webp" width="49%" alt="A boss fight: The Linger watches from behind the circles"> <img src="docs/pictures/still-warden.webp" width="49%" alt="A boss fight: The Warden, a gate with eyes and arms">
 
 ## Features
 
-- **Eight boss fights on real maps.** Every boss changes the map in its own way: one plays it backwards, one closes the playfield around you.
+- **40 levels and 8 boss fights.** Every one is a whole osu! map. The bosses change it while you play: one turns the song back, one closes the playfield around you.
 - **Fits your level.** Picks maps from about 1 to 15 stars, based on what you can really play.
 - **Knows your mods.** Whoever plays a lot of Hard Rock or Double Time gets more songs with it.
 - **Automatic downloads.** The songs are by osu!'s [Featured Artists](https://osu.ppy.sh/beatmaps/artists), and osu! downloads them while you play.
