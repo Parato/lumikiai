@@ -25,7 +25,8 @@
     W = bw / b; H = bh / b; off = H - 270;
     front.imageSmoothingEnabled = back.imageSmoothingEnabled = false;
   };
-  const spot = () => W * (innerWidth > 900 ? .7 : .5); // where she is on the screen, everywhere
+  // where she is on the screen: beside the boards, if there is room for her
+  const spot = () => { const side = (innerWidth - Math.min(1180, innerWidth - 48)) / 2; return W * (side > 70 ? 1 - side / 2 / innerWidth : innerWidth > 900 ? .7 : .5); };
   const snap = v => Math.round(v * b) / b;
   const put = (i, x, y, a = 1) => { if (!i || a <= 0 || x > W || x + i.width < 0) return; g.globalAlpha = a; g.drawImage(i, snap(x), snap(y)); g.globalAlpha = 1; };
   const part = (i, sx, sy, w, h, x, y, flip) => {

@@ -17,15 +17,10 @@
 <link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="world/camp-ground.webp" as="image">
-<link rel="stylesheet" href="style.css?6">
+<link rel="stylesheet" href="style.css?7">
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
-
-<header>
-  <a class="home" href="#top" aria-label="Back to the camp"><img src="pictures/icon.png" width="40" height="40" alt=""></a>
-  <a class="plank first" data-get="Download" href="https://github.com/Parato/lumikiai">Tell me when it's out</a>
-</header>
 
 <main id="top">
 
@@ -40,87 +35,48 @@
       <a class="sign c" href="#facts"><b>Good to know</b></a>
     </nav>
   </div>
-  <div class="board">
+</section>
+
+<section class="grid" data-scene="1">
+  <div class="board" data-card="1">
     <h2>Lumi knows only half of her song</h2>
     <p>Every evening, somebody up on the mountain sings the rest of it. Pip sits right next to her and hears nothing.</p>
     <p>One of them must be wrong. So Lumi goes up to find out.</p>
   </div>
-</section>
-
-<section data-scene="1" data-card="1">
-  <div class="board">
-    <h2>Moonlit Forest</h2>
-    <p class="fine">Nobody seems to be home.</p>
-    <h3>Every lamp is a map</h3>
+  <div class="board" data-card="2">
+    <h2>Every lamp is a map</h2>
     <p>The lamps are out on the whole mountain. Clear a map and one place lights up again. It stays lit, and you can look around at what was left behind.</p>
     <p>You have three hearts to reach the end.</p>
   </div>
-  <div class="board two" id="bosses">
-    <h2>Eight of them are in the way</h2>
-    <p>A boss is a whole map too, and no two of them fight the same way. How you deal with them is up to you.</p>
-    <div class="pair">
-      <figure>
-        <img src="pictures/boss-warden.webp" width="280" height="176" loading="lazy" alt="The Warden, a huge wooden gate with a face, a slate roof and long arms">
-        <figcaption><h3>The Warden</h3><p>He looks after the gate. To him, the best gate is a closed one.</p><q>I hear nothing. And neither do you.</q></figcaption>
-      </figure>
-      <figure>
-        <img src="pictures/boss-metronome.webp" width="280" height="176" loading="lazy" alt="The Metronome, a tall clock with a grumpy face and white gloves">
-        <figcaption><h3>The Metronome</h3><p>Time is his business, and he would rather have it stand still.</p><q>Nobody is waiting for you up there. I am.</q></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section data-scene="2" data-card="2">
-  <div class="board">
-    <h2>Crystal Cave</h2>
-    <p class="fine">There are names on the wall. The cave still says them.</p>
-    <h3>As hard as you like it</h3>
-    <p>From about 1 star up to 15. The game picks maps you can really play and gets harder as you get better. It only gets easier if you say so.</p>
-  </div>
-  <div class="board two">
-    <div class="pair">
-      <figure>
-        <img src="pictures/boss-linger.webp" width="280" height="176" loading="lazy" alt="The Linger, a big purple creature with very large ears and wide eyes">
-        <figcaption><h3>The Linger</h3><p>It hears everything, and it cannot let go of any of it.</p><q>And if there is nobody up there? Nobody up there?</q></figcaption>
-      </figure>
-      <figure>
-        <i>?</i>
-        <figcaption><p>Somebody else lives down here.</p></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section data-scene="3" data-card="3">
-  <div class="board">
-    <h2>Ash Garden</h2>
-    <p class="fine">Everything is packed. It was never fetched.</p>
-    <h3>It is still your osu!</h3>
+  <div class="board" data-card="3">
+    <h2>It is still your osu!</h2>
     <p>Your skin, your settings, your keys. If you mostly play Hard Rock or Double Time, you get more songs with it. Hidden is a switch in the settings.</p>
   </div>
-  <div class="board who"><i>?</i><i>?</i><p>Two of them are waiting here. We won't say who.</p></div>
+  <div class="board" data-card="4">
+    <h2>As hard as you like it</h2>
+    <p>From about 1 star up to 15. The game picks maps you can really play and gets harder as you get better. It only gets easier if you say so.</p>
+  </div>
 </section>
 
-<section data-scene="4" data-card="4">
-  <div class="board two">
-    <h2>Mountain Top</h2>
-    <p class="fine">Some of these things you have seen before.</p>
-    <div class="pair">
-      <figure>
-        <img src="pictures/boss-wind.webp" width="280" height="176" loading="lazy" alt="The Wind, a tall bird made of letters, sheet music and pencils">
-        <figcaption><h3>The Wind</h3><p>It has been everywhere, and it never stays in one place for long.</p><q>I know you. I have blown you out once before.</q></figcaption>
-      </figure>
-      <figure>
-        <i>?</i>
-        <figcaption><p>The last one you have to meet yourself.</p></figcaption>
-      </figure>
+<section class="grid" data-scene="2">
+  <div class="board wide" id="bosses" data-card="2">
+    <h2>Eight of them are in the way</h2>
+    <p>A boss is a whole map too, and no two of them fight the same way. How you deal with them is up to you.</p>
+    <div class="bosses">
+      <figure><img src="pictures/boss-metronome.webp" width="280" height="176" loading="lazy" alt="The Metronome, a tall clock with a grumpy face and white gloves"><h3>The Metronome</h3><p>Time is his business, and he would rather have it stand still.</p></figure>
+      <figure><img src="pictures/boss-warden.webp" width="280" height="176" loading="lazy" alt="The Warden, a huge wooden gate with a face, a slate roof and long arms"><h3>The Warden</h3><p>He looks after the gate. To him, the best gate is a closed one.</p></figure>
+      <figure><img src="pictures/boss-linger.webp" width="280" height="176" loading="lazy" alt="The Linger, a big purple creature with very large ears and wide eyes"><h3>The Linger</h3><p>It hears everything, and it cannot let go of any of it.</p></figure>
+      <figure><i>?</i><p>Somebody else lives in the cave.</p></figure>
+      <figure><i>?</i><p>Two of them wait in the ash garden.</p></figure>
+      <figure><i>?</i><p>We won't say who.</p></figure>
+      <figure><img src="pictures/boss-wind.webp" width="280" height="176" loading="lazy" alt="The Wind, a tall bird made of letters, sheet music and pencils"><h3>The Wind</h3><p>It has been everywhere, and it never stays in one place for long.</p></figure>
+      <figure><i>?</i><p>The last one you have to meet yourself.</p></figure>
     </div>
   </div>
 </section>
 
-<section class="end" data-scene="night" data-card="1">
-  <div class="board wide" id="install">
+<section class="grid" data-scene="3">
+  <div class="board wide" id="install" data-card="3">
     <h2>Install</h2>
     <p>One file into one folder, no installer.</p>
     <ol>
@@ -144,8 +100,10 @@
     <p class="fine">Moved your osu! folder? You find it in osu! under Settings, General, Installation.</p>
     <p class="fine" data-later hidden><a href="https://github.com/Parato/lumikiai/releases/latest">Release notes and checksum</a> <a href="https://github.com/Parato/lumikiai/releases">Older versions</a> <a href="https://github.com/Parato/lumikiai">Source code</a></p>
   </div>
+</section>
 
-  <div class="board wide" id="facts">
+<section class="grid" data-scene="4">
+  <div class="board" id="facts" data-card="4">
     <h2>Good to know</h2>
     <dl>
       <div><dt>Length</dt><dd>40 levels and 8 boss fights. Every one of them is a whole osu! map.</dd></div>
@@ -156,17 +114,18 @@
       <div><dt>Price</dt><dd>Free.</dd></div>
     </dl>
   </div>
-
-  <div class="board wide" id="faq">
+  <div class="board" id="faq" data-card="4">
     <h2>Questions</h2>
     <details data-soon open><summary>When does it come out?</summary><p>There is no date yet. The download will appear on this page.</p></details>
-    <details><summary>Can I get banned for this?</summary><p>Lumikiai uses the folder that osu!lazer provides for custom rulesets. It never submits scores and does not touch your maps. Once per start it reads your own best scores from osu!, to see which mods you play. The code will be open too, so anyone can check that.</p></details>
+    <details open><summary>Can I get banned for this?</summary><p>Lumikiai uses the folder that osu!lazer provides for custom rulesets. It never submits scores and does not touch your maps. Once per start it reads your own best scores from osu!, to see which mods you play. The code will be open too, so anyone can check that.</p></details>
     <details><summary>Am I good enough for it?</summary><p>Yes, if you can play a 1 star map. If you fail the same map three times, the game offers you an easier one.</p></details>
     <details><summary>How do I update or remove it?</summary><p>To update, replace the old file with the new one. Your progress stays. To remove it, delete the file. Your progress is kept in the folder “lumikiai” next to it, delete that too if you like.</p></details>
     <details data-later hidden><summary>The flame does not show up</summary><p>The file has to be directly in “rulesets”, not in a folder inside it, and its name must not contain “(1)”. osu! has to be closed while you copy it. You need osu!lazer 2026.1223.1 or newer.</p></details>
     <details data-later hidden><summary>osu! has updated and it stopped working</summary><p>osu! itself keeps running. Look here for a new version, it usually follows soon.</p></details>
   </div>
+</section>
 
+<section class="end" data-scene="night" data-card="1">
   <div class="last">
     <p class="pip">There you are.<br>Sit down for a bit.</p>
     <p><a class="plank first large" data-get="Download" href="https://github.com/Parato/lumikiai">Tell me when it's out</a></p>
@@ -180,7 +139,7 @@
 </main>
 
 <script src="carpenter.js"></script>
-<script src="world.js?6"></script>
+<script src="world.js?7"></script>
 <script src="page.js"></script>
 </body>
 </html>

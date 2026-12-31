@@ -19,9 +19,6 @@
   const seen = new ResizeObserver(es => es.forEach(e => paint(e.target)));
   for (const el of all('.board,.plank')) seen.observe(el);
 
-  // ---- the plank in the corner comes when the signpost is out of sight
-  new IntersectionObserver(([e]) => document.body.classList.toggle('away', !e.isIntersecting)).observe(document.querySelector('.post'));
-
   // ---- where the file goes
   const paths = { win: ['%appdata%\\osu\\rulesets', 'Press Win + R, paste it and press Enter. Close osu! before you put the file in.'], lin: ['~/.local/share/osu/rulesets', 'Paste it into the address bar of your file manager. Close osu! before you put the file in.'] };
   const system = os => {
