@@ -20,7 +20,6 @@ a{color:var(--honey)}
 .fine{color:var(--tan)}
 
 /* the title: logo, one sentence, and the signpost of the menu */
-.camp{min-height:250vh}
 .title{position:relative;height:100vh;min-height:760px;padding:26px 0 0 max(24px,3.4vw);overflow:hidden}
 h1 img{width:min(660px,44vw,64vh);image-rendering:pixelated}
 .hook{margin:10px 0 22px;color:#fff;text-shadow:2px 2px 0 var(--dark),-2px 0 0 var(--dark),2px 0 0 var(--dark),0 -2px 0 var(--dark),0 2px 0 var(--dark),0 0 16px var(--dark)}
@@ -46,21 +45,22 @@ h1 img{width:min(660px,44vw,64vh);image-rendering:pixelated}
 .board>h2,.board>h3{margin-bottom:12px;color:var(--cream);font-size:var(--big);text-shadow:3px 3px 0 var(--ink)}
 .board p+p{margin-top:14px}
 section>.board{margin-left:max(24px,6vw);max-width:calc(100% - max(24px,6vw) - 24px)}
-.camp>.board{margin-top:34vh}
-[data-scene="1"],[data-scene="2"],[data-scene="3"],[data-scene="4"]{padding-bottom:72vh}
-section>.board+.board{margin-top:42vh}
-
-/* the name of a place stands in the dark between two of them */
-.place{height:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 20px;margin-bottom:62vh}
-.place h2{font-size:clamp(24px,4.2vw,56px);text-shadow:4px 4px 0 #000}
-.place p{margin-top:14px;color:var(--tan)}
+section:not(.end){padding-bottom:16vh}
+section:not(.camp){padding-top:24vh}
+.camp>.board{margin-top:6vh}
+section>.board+.board{margin-top:12vh}
+.board>.fine+h3{margin-top:24px;color:var(--honey);font-size:16px;text-shadow:2px 2px 0 var(--ink)}
 
 /* who is in the way: a picture, a name, one sentence */
-.boss{width:min(858px,100%);padding:45px 45px 42px}
-.boss img{width:100%;aspect-ratio:280/176;object-fit:cover;image-rendering:pixelated;box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #7a4a40}
-[data-card="2"] .boss img{box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #544c70}
-[data-card="4"] .boss img{box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #5e7090}
-.boss h3{font-size:24px;margin:27px 0 8px;text-shadow:3px 3px 0 var(--ink)}
+.two{width:min(858px,60vw)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+*+.pair{margin-top:27px}
+.pair img,.pair i{width:100%;aspect-ratio:280/176;object-fit:cover;image-rendering:pixelated;box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #7a4a40}
+.pair i{display:grid;place-items:center;font:96px/1 Title,monospace;color:#8b9bb4;background:#0c0a1a;text-shadow:6px 6px 0 #000}
+[data-card="2"] :is(.pair img,.pair i){box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #544c70}
+[data-card="4"] :is(.pair img,.pair i){box-shadow:0 0 0 3px #0c0a1a,0 0 0 6px #5e7090}
+.pair h3{font-size:20px;margin-bottom:6px;text-shadow:3px 3px 0 var(--ink)}
+.pair figcaption{margin-top:21px}
 q{display:block;margin-top:10px;color:var(--honey);text-shadow:2px 2px 0 var(--ink);quotes:"“" "”"}
 .who{display:flex;align-items:center;gap:24px;width:auto;max-width:min(640px,100%)}
 section>.who{width:fit-content}
@@ -80,9 +80,8 @@ header a{pointer-events:auto}
 .home img{image-rendering:pixelated}
 
 /* back at the fire: only facts */
-.end{padding-top:62vh}
 .end>.wide{width:min(1092px,calc(100% - 48px));max-width:none;margin-inline:auto;scroll-margin-top:40px}
-.end>.wide+.wide{margin-top:60px}
+.end>.wide+.wide{margin-top:42px}
 ol{list-style:none;display:grid;grid-template-columns:4fr 7fr 5fr;gap:36px;counter-reset:n;margin:24px 0}
 li{counter-increment:n}
 li h3{color:var(--honey);margin-bottom:12px}
@@ -109,12 +108,17 @@ details p{color:var(--tan);padding:0 0 12px 27px;max-width:78ch}
 footer{padding:18px 20px;text-align:center;background:var(--dark);font-size:24px;color:var(--tan)}
 footer a{margin:0 14px}
 
+@media(max-width:1100px){
+  .two{width:min(620px,60vw)}
+  .pair{grid-template-columns:1fr}
+  .pair i{aspect-ratio:auto;padding:12px}
+}
 @media(max-width:900px){
+  .two{width:min(570px,100%)}
   ol,dl{grid-template-columns:1fr}
 }
 @media(max-width:700px){
   :root{--text:20px;--big:16px}
-  .camp{min-height:0;padding-bottom:72vh}
   .title{height:auto;min-height:100svh;padding:18px 0 46svh;overflow:visible}
   h1 img{width:min(330px,86vw);margin:auto}
   .hook{text-align:center;padding:0 14px;margin:8px 0 12px}
@@ -124,12 +128,12 @@ footer a{margin:0 14px}
   .sign.a{width:284px;height:64px}.sign.b{width:300px;height:64px}.sign.c{width:272px;height:64px}
   .sign:not(.big){padding:21px 0 0 34px}
   .sign b,.sign:not(.big) b{font-size:16px;text-shadow:2px 2px 0 var(--ink)}
-  .camp>.board{margin-top:20vh}
+  .camp>.board{margin-top:0}
   section>.board,.end>.wide{width:auto;max-width:none;margin-inline:12px;padding:33px 27px 36px}
-  section>.board+.board{margin-top:48vh}
+  section>.board+.board{margin-top:26vh}
+  section:not(.end){padding-bottom:34vh}
   .end>.wide+.wide{margin-top:48px}
-  .boss h3{font-size:16px}
-  section>.boss{padding:27px 21px 30px}
+  .pair h3{font-size:16px}
   .who{gap:18px}.who i{width:63px;height:63px;font-size:32px}
   dl div{grid-template-columns:1fr;gap:3px}
   .plank.large{font-size:16px;padding:18px 24px 19px;white-space:normal;text-align:center;max-width:100%}

@@ -17,7 +17,7 @@
 <link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="world/camp-ground.webp" as="image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?4">
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -48,55 +48,75 @@
 </section>
 
 <section data-scene="1" data-card="1">
-  <div class="place"><h2>Moonlit Forest</h2><p>Nobody seems to be home.</p></div>
   <div class="board">
+    <h2>Moonlit Forest</h2>
+    <p class="fine">Nobody seems to be home.</p>
     <h3>Every lamp is a map</h3>
     <p>The lamps are out on the whole mountain. Clear a map and one place lights up again. It stays lit, and you can look around at what was left behind.</p>
     <p>You have three hearts to reach the end.</p>
   </div>
-  <div class="board" id="bosses">
-    <h3>Eight of them are in the way</h3>
+  <div class="board two" id="bosses">
+    <h2>Eight of them are in the way</h2>
     <p>A boss is a whole map too, and no two of them fight the same way. How you deal with them is up to you.</p>
+    <div class="pair">
+      <figure>
+        <img src="pictures/boss-warden.webp" width="280" height="176" loading="lazy" alt="The Warden, a huge wooden gate with a face, a slate roof and long arms">
+        <figcaption><h3>The Warden</h3><p>He looks after the gate. To him, the best gate is a closed one.</p><q>I hear nothing. And neither do you.</q></figcaption>
+      </figure>
+      <figure>
+        <img src="pictures/boss-metronome.webp" width="280" height="176" loading="lazy" alt="The Metronome, a tall clock with a grumpy face and white gloves">
+        <figcaption><h3>The Metronome</h3><p>Time is his business, and he would rather have it stand still.</p><q>Nobody is waiting for you up there. I am.</q></figcaption>
+      </figure>
+    </div>
   </div>
-  <figure class="board boss">
-    <img src="pictures/boss-warden.webp" width="280" height="176" loading="lazy" alt="The Warden, a huge wooden gate with a face, a slate roof and long arms">
-    <figcaption><h3>The Warden</h3><p>He looks after the gate. To him, the best gate is a closed one.</p><q>I hear nothing. And neither do you.</q></figcaption>
-  </figure>
-  <figure class="board boss">
-    <img src="pictures/boss-metronome.webp" width="280" height="176" loading="lazy" alt="The Metronome, a tall clock with a grumpy face and white gloves">
-    <figcaption><h3>The Metronome</h3><p>Time is his business, and he would rather have it stand still.</p><q>Nobody is waiting for you up there. I am.</q></figcaption>
-  </figure>
 </section>
 
 <section data-scene="2" data-card="2">
-  <div class="place"><h2>Crystal Cave</h2><p>There are names on the wall. The cave still says them.</p></div>
   <div class="board">
+    <h2>Crystal Cave</h2>
+    <p class="fine">There are names on the wall. The cave still says them.</p>
     <h3>As hard as you like it</h3>
     <p>From about 1 star up to 15. The game picks maps you can really play and gets harder as you get better. It only gets easier if you say so.</p>
   </div>
-  <figure class="board boss">
-    <img src="pictures/boss-linger.webp" width="280" height="176" loading="lazy" alt="The Linger, a big purple creature with very large ears and wide eyes">
-    <figcaption><h3>The Linger</h3><p>It hears everything, and it cannot let go of any of it.</p><q>And if there is nobody up there? Nobody up there?</q></figcaption>
-  </figure>
-  <div class="board who"><i>?</i><p>Somebody else lives down here.</p></div>
-</section>
-
-<section data-scene="3" data-card="3">
-  <div class="place"><h2>Ash Garden</h2><p>Everything is packed. It was never fetched.</p></div>
-  <div class="board who"><i>?</i><i>?</i><p>Two of them are waiting here. We won't say who.</p></div>
-  <div class="board">
-    <h3>It is still your osu!</h3>
-    <p>Your skin, your settings, your keys. If you mostly play Hard Rock or Double Time, you get more songs with it. Hidden is a switch in the settings.</p>
+  <div class="board two">
+    <div class="pair">
+      <figure>
+        <img src="pictures/boss-linger.webp" width="280" height="176" loading="lazy" alt="The Linger, a big purple creature with very large ears and wide eyes">
+        <figcaption><h3>The Linger</h3><p>It hears everything, and it cannot let go of any of it.</p><q>And if there is nobody up there? Nobody up there?</q></figcaption>
+      </figure>
+      <figure>
+        <i>?</i>
+        <figcaption><p>Somebody else lives down here.</p></figcaption>
+      </figure>
+    </div>
   </div>
 </section>
 
+<section data-scene="3" data-card="3">
+  <div class="board">
+    <h2>Ash Garden</h2>
+    <p class="fine">Everything is packed. It was never fetched.</p>
+    <h3>It is still your osu!</h3>
+    <p>Your skin, your settings, your keys. If you mostly play Hard Rock or Double Time, you get more songs with it. Hidden is a switch in the settings.</p>
+  </div>
+  <div class="board who"><i>?</i><i>?</i><p>Two of them are waiting here. We won't say who.</p></div>
+</section>
+
 <section data-scene="4" data-card="4">
-  <div class="place"><h2>Mountain Top</h2><p>Some of these things you have seen before.</p></div>
-  <figure class="board boss">
-    <img src="pictures/boss-wind.webp" width="280" height="176" loading="lazy" alt="The Wind, a tall bird made of letters, sheet music and pencils">
-    <figcaption><h3>The Wind</h3><p>It has been everywhere, and it never stays in one place for long.</p><q>I know you. I have blown you out once before.</q></figcaption>
-  </figure>
-  <div class="board who"><i>?</i><p>The last one you have to meet yourself.</p></div>
+  <div class="board two">
+    <h2>Mountain Top</h2>
+    <p class="fine">Some of these things you have seen before.</p>
+    <div class="pair">
+      <figure>
+        <img src="pictures/boss-wind.webp" width="280" height="176" loading="lazy" alt="The Wind, a tall bird made of letters, sheet music and pencils">
+        <figcaption><h3>The Wind</h3><p>It has been everywhere, and it never stays in one place for long.</p><q>I know you. I have blown you out once before.</q></figcaption>
+      </figure>
+      <figure>
+        <i>?</i>
+        <figcaption><p>The last one you have to meet yourself.</p></figcaption>
+      </figure>
+    </div>
+  </div>
 </section>
 
 <section class="end" data-scene="night" data-card="1">
@@ -160,7 +180,7 @@
 </main>
 
 <script src="carpenter.js"></script>
-<script src="world.js?2"></script>
+<script src="world.js?4"></script>
 <script src="page.js"></script>
 </body>
 </html>
