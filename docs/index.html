@@ -6,179 +6,161 @@
 <link rel="canonical" href="https://parato.github.io/lumikiai/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0c26">
-<meta name="description" content="A pixel-art story campaign you play inside osu!lazer. Real osu! maps, and eight bosses who change them while you play.">
+<meta name="description" content="A pixel-art story campaign you play inside osu!lazer. Four worlds, 40 levels and eight bosses, all on real osu! maps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://parato.github.io/lumikiai/">
 <meta property="og:title" content="Lumikiai, a story campaign inside osu!lazer">
-<meta property="og:description" content="Real osu! maps, and eight bosses who change them while you play. Free, coming to Windows and Linux.">
+<meta property="og:description" content="Four worlds, 40 levels and eight bosses, all on real osu! maps. Free, coming to Windows and Linux.">
 <meta property="og:image" content="https://parato.github.io/lumikiai/pictures/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="pictures/icon.png">
-<link rel="preload" href="fonts/jersey-20.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="world/camp-ground.webp" as="image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="world" aria-hidden="true"></canvas>
 
 <header>
-  <a class="name" href="#top"><img src="pictures/icon.png" width="32" height="32" alt="">Lumikiai</a>
-  <nav aria-label="Page">
-    <a href="#fights">Fights</a>
-    <a href="#story">Story</a>
-    <a href="#facts">Good to know</a>
-    <a href="#install" data-later hidden>Install</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <span class="small" data-soon>Not out yet</span>
-  <a class="get small" data-get="Download" data-later hidden>Download</a>
+  <a class="home" href="#top" aria-label="Back to the camp"><img src="pictures/icon.png" width="40" height="40" alt=""></a>
+  <a class="plank first" data-get="Download" href="https://github.com/Parato/lumikiai">Tell me when it's out</a>
 </header>
 
 <main id="top">
 
-<section class="hero steps1" style="--next:#0a0c26">
-  <div class="shot scene">
-  <img class="scene" src="pictures/camp.webp" width="1920" height="1080" alt="A camp fire at night under a mountain. A frog and a small blue flame sit beside it.">
-  <img class="scene peak" src="pictures/peak.webp" width="1920" height="1080" alt="">
+<section class="camp" data-scene="camp" data-card="1">
+  <div class="title">
+    <h1><img src="pictures/logo.png" width="900" height="252" alt="Lumikiai"></h1>
+    <p class="hook">A story campaign you play inside osu!lazer. <br>Real osu! maps, and eight bosses in the way.</p>
+    <nav class="post" aria-label="Page">
+      <a class="sign big" data-get="Download" href="https://github.com/Parato/lumikiai"><b>Coming soon</b><span data-soon>Tell me when it's out</span><span data-later hidden>Free, Windows and Linux</span></a>
+      <a class="sign a" href="#bosses"><b>Bosses</b></a>
+      <a class="sign b" href="#install"><b>Install</b></a>
+      <a class="sign c" href="#facts"><b>Good to know</b></a>
+    </nav>
   </div>
-  <div class="pitch">
-    <h1><img src="pictures/logo.png" width="792" height="228" alt="Lumikiai"></h1>
-    <p class="hook">A story campaign you play inside osu!lazer. Real osu! maps, and eight bosses who won't leave them alone.</p>
-    <p><a class="get" data-get="Download for free" href="https://github.com/Parato/lumikiai">Tell me when it's out</a></p>
-    <p class="fine" data-soon>Free, for Windows and Linux.<br>On GitHub, choose Watch, Custom, Releases.</p>
-    <p class="fine" data-later hidden><span data-version></span><span data-size></span> · Windows and Linux</p>
-  </div>
-</section>
-
-<section id="fights" class="fights">
-  <div class="band">
-    <h2>A real map, and somebody in the way</h2>
-    <p class="lead">You play a whole song, like always. While you play, the boss changes the map, and each of them has a way of their own. You have three hearts to reach the end.</p>
-    <div class="fight">
-      <div class="stage" id="stage">
-        <video id="clip" muted loop playsinline preload="none" width="1280" height="720"></video>
-        <div class="meet" id="meet"><img id="portrait" src="pictures/meet-metronome.webp" width="1280" height="720" alt=""><p id="says"></p></div>
-      </div>
-      <div class="who">
-        <div id="picker" role="tablist" aria-label="Bosses"></div>
-        <p class="more4"><span><img src="pictures/face-who1.png" width="44" height="44" alt=""><img src="pictures/face-who2.png" width="44" height="44" alt=""><img src="pictures/face-who3.png" width="44" height="44" alt=""><img src="pictures/face-who4.png" width="44" height="44" alt=""></span>Four more wait further up. We won't say who.</p>
-      </div>
-      <p class="does" id="does" aria-live="polite"></p>
-    </div>
-    <p class="fine">Recorded in the game. Map: <span id="map"></span>. Skin: Bacon boi by cyperdark, yours works too.</p>
-  </div>
-</section>
-
-<section id="story" class="night steps1 steps2" style="--before:#0d0f30">
-  <div class="tell">
+  <div class="board">
     <h2>Lumi knows only half of her song</h2>
     <p>Every evening, somebody up on the mountain sings the rest of it. Pip sits right next to her and hears nothing.</p>
     <p>One of them must be wrong. So Lumi goes up to find out.</p>
   </div>
-  <div class="view">
-    <div class="all">
-      <img src="pictures/night.webp" width="1920" height="1080" loading="lazy" alt="Lumi, a small blue flame, sits in the camp fire. Pip, a frog with headphones and a keyboard, sits beside her. Behind them stands the mountain.">
-      <button id="lumi" aria-label="Play Lumi's half of the song, one note at a time"><i></i></button>
-      <span class="ring" id="ring"></span>
-      <p class="say" id="say" aria-live="polite"></p>
-    </div>
-  </div>
-  <p class="hint" id="hint">Touch Lumi. With sound.</p>
 </section>
 
-<section class="band wake">
-  <div>
-    <h2>Nobody seems to be home</h2>
-    <p class="lead">The lamps are out on the whole mountain. Every map you clear lights one place again, and it stays lit. Then you can look around at what was left behind.</p>
-    <p class="hint">Drag the light across the picture.</p>
+<section data-scene="1" data-card="1">
+  <div class="place"><h2>Moonlit Forest</h2><p>Nobody seems to be home.</p></div>
+  <div class="board">
+    <h3>Every lamp is a map</h3>
+    <p>The lamps are out on the whole mountain. Clear a map and one place lights up again. It stays lit, and you can look around at what was left behind.</p>
+    <p>You have three hearts to reach the end.</p>
   </div>
-  <div class="compare">
-    <img src="pictures/awake.webp" width="1600" height="900" loading="lazy" alt="A tree full of letter boxes, lit by warm lamps">
-    <img class="asleep" src="pictures/asleep.webp" width="1600" height="900" loading="lazy" alt="The same place, dark">
-    <i></i>
-    <input id="light" type="range" min="0" max="100" value="52" aria-label="How much of the place is awake">
+  <div class="board" id="bosses">
+    <h3>Eight of them are in the way</h3>
+    <p>A boss is a whole map too, and no two of them fight the same way. How you deal with them is up to you.</p>
+  </div>
+  <figure class="board boss">
+    <img src="pictures/boss-warden.webp" width="280" height="176" loading="lazy" alt="The Warden, a huge wooden gate with a face, a slate roof and long arms">
+    <figcaption><h3>The Warden</h3><p>He looks after the gate. To him, the best gate is a closed one.</p><q>I hear nothing. And neither do you.</q></figcaption>
+  </figure>
+  <figure class="board boss">
+    <img src="pictures/boss-metronome.webp" width="280" height="176" loading="lazy" alt="The Metronome, a tall clock with a grumpy face and white gloves">
+    <figcaption><h3>The Metronome</h3><p>Time is his business, and he would rather have it stand still.</p><q>Nobody is waiting for you up there. I am.</q></figcaption>
+  </figure>
+</section>
+
+<section data-scene="2" data-card="2">
+  <div class="place"><h2>Crystal Cave</h2><p>There are names on the wall. The cave still says them.</p></div>
+  <div class="board">
+    <h3>As hard as you like it</h3>
+    <p>From about 1 star up to 15. The game picks maps you can really play and gets harder as you get better. It only gets easier if you say so.</p>
+  </div>
+  <figure class="board boss">
+    <img src="pictures/boss-linger.webp" width="280" height="176" loading="lazy" alt="The Linger, a big purple creature with very large ears and wide eyes">
+    <figcaption><h3>The Linger</h3><p>It hears everything, and it cannot let go of any of it.</p><q>And if there is nobody up there? Nobody up there?</q></figcaption>
+  </figure>
+  <div class="board who"><i>?</i><p>Somebody else lives down here.</p></div>
+</section>
+
+<section data-scene="3" data-card="3">
+  <div class="place"><h2>Ash Garden</h2><p>Everything is packed. It was never fetched.</p></div>
+  <div class="board who"><i>?</i><i>?</i><p>Two of them are waiting here. We won't say who.</p></div>
+  <div class="board">
+    <h3>It is still your osu!</h3>
+    <p>Your skin, your settings, your keys. If you mostly play Hard Rock or Double Time, you get more songs with it. Hidden is a switch in the settings.</p>
   </div>
 </section>
 
-<section id="worlds" class="worlds">
-  <div class="band head">
-    <h2>The way up</h2>
-    <div class="steps"><button id="back" aria-label="Previous world">◀</button><button id="on" aria-label="Next world">▶</button></div>
+<section data-scene="4" data-card="4">
+  <div class="place"><h2>Mountain Top</h2><p>Some of these things you have seen before.</p></div>
+  <figure class="board boss">
+    <img src="pictures/boss-wind.webp" width="280" height="176" loading="lazy" alt="The Wind, a tall bird made of letters, sheet music and pencils">
+    <figcaption><h3>The Wind</h3><p>It has been everywhere, and it never stays in one place for long.</p><q>I know you. I have blown you out once before.</q></figcaption>
+  </figure>
+  <div class="board who"><i>?</i><p>The last one you have to meet yourself.</p></div>
+</section>
+
+<section class="end" data-scene="night" data-card="1">
+  <div class="board wide" id="install">
+    <h2>Install</h2>
+    <p>One file into one folder, no installer.</p>
+    <ol>
+      <li>
+        <h3>Get the file</h3>
+        <p data-soon>It will be right here on the day the game comes out.</p>
+        <p data-later hidden><a class="plank first" data-get="Download">Download</a></p>
+      </li>
+      <li>
+        <h3>Put it into this folder</h3>
+        <p class="os" role="group" aria-label="System"><button class="plank" data-os="win" aria-pressed="true">Windows</button><button class="plank" data-os="lin" aria-pressed="false">Linux</button></p>
+        <p class="path"><code id="path">%appdata%<wbr>\osu<wbr>\rulesets</code><button class="plank first" id="copy">Copy</button></p>
+        <p class="fine" id="how">Press Win + R, paste it and press Enter. Close osu! before you put the file in.</p>
+      </li>
+      <li>
+        <h3>Start osu! and click the flame</h3>
+        <p>It is at the top, next to the other game modes.</p>
+        <img src="pictures/bar.png" width="420" height="58" loading="lazy" alt="The bar of osu! with the flame marked">
+      </li>
+    </ol>
+    <p class="fine">Moved your osu! folder? You find it in osu! under Settings, General, Installation.</p>
+    <p class="fine" data-later hidden><a href="https://github.com/Parato/lumikiai/releases/latest">Release notes and checksum</a> <a href="https://github.com/Parato/lumikiai/releases">Older versions</a> <a href="https://github.com/Parato/lumikiai">Source code</a></p>
   </div>
-  <div class="strip" id="strip" tabindex="0" aria-label="The four worlds">
-    <figure><img src="pictures/world-1.webp" width="1600" height="900" loading="lazy" alt="A hill with apple trees and a small market stall under the mountain"><figcaption><strong>Moonlit Forest</strong>The letter boxes are full. Nobody picks anything up.</figcaption></figure>
-    <figure><img src="pictures/world-2.webp" width="1600" height="900" loading="lazy" alt="A dark cave with crystals, stairs and a teddy bear"><figcaption><strong>Crystal Cave</strong>There are names on the wall. The cave still says them.</figcaption></figure>
-    <figure><img src="pictures/world-3.webp" width="1600" height="900" loading="lazy" alt="Chimneys at dusk, with a rocking horse and a cart in front of them"><figcaption><strong>Ash Garden</strong>Everything is packed. It was never fetched.</figcaption></figure>
-    <figure><img src="pictures/world-4.webp" width="1600" height="900" loading="lazy" alt="Snow, with a desk, a snow globe and a teddy bear standing in it"><figcaption><strong>Mountain Top</strong>Some of these things you have seen before.</figcaption></figure>
+
+  <div class="board wide" id="facts">
+    <h2>Good to know</h2>
+    <dl>
+      <div><dt>Length</dt><dd>40 levels and 8 boss fights. Every one of them is a whole osu! map.</dd></div>
+      <div><dt>Songs</dt><dd>By osu!'s Featured Artists. osu! downloads them while you play, so you need to be logged in.</dd></div>
+      <div><dt>Your maps</dt><dd>You do not need any. If you like, a setting lets the maps you already have join in.</dd></div>
+      <div><dt>Replay</dt><dd>After the credits you can fight every boss again, as often as you like, with any song from your library.</dd></div>
+      <div><dt>Runs on</dt><dd>osu!lazer on Windows and Linux. macOS is untested. osu!stable and phones do not work.</dd></div>
+      <div><dt>Price</dt><dd>Free.</dd></div>
+    </dl>
   </div>
-</section>
 
-<section id="facts" class="band facts">
-  <h2>Good to know</h2>
-  <dl>
-    <div><dt>Length</dt><dd>40 levels and 8 boss fights. Every one of them is a whole osu! map.</dd></div>
-    <div><dt>Difficulty</dt><dd>About 1 to 15 stars. It picks maps you can really play, gets harder as you get better, and only gets easier if you say so.</dd></div>
-    <div><dt>Songs</dt><dd>By osu!'s Featured Artists. osu! downloads them while you play, so you need to be logged in. If you like, your own maps can join in.</dd></div>
-    <div><dt>Mods</dt><dd>If you mostly play Hard Rock or Double Time, you get more songs with it. Hidden is a switch in the settings.</dd></div>
-    <div><dt>After the credits</dt><dd>Fight every boss again, as often as you like, with any song from your library.</dd></div>
-    <div><dt>Runs on</dt><dd>osu!lazer on Windows and Linux. macOS is untested. osu!stable and phones do not work.</dd></div>
-    <div><dt>Install</dt><dd>One file into one folder, no installer.</dd></div>
-    <div><dt>Price</dt><dd>Free.</dd></div>
-  </dl>
-</section>
-
-<section id="install" class="band install" data-later hidden>
-  <h2>Install</h2>
-  <ol>
-    <li>
-      <h3>Download the file</h3>
-      <p><a class="get" data-get="Download">Download</a></p>
-      <p class="fine">osu.Game.Rulesets.Lumikiai.dll<br>Please keep that name.</p>
-    </li>
-    <li>
-      <h3>Put it into “rulesets”</h3>
-      <p>Close osu! and move the file into this folder:</p>
-      <div class="os" role="group" aria-label="System"><button data-os="win" aria-pressed="true">Windows</button><button data-os="lin" aria-pressed="false">Linux</button></div>
-      <p class="path"><code id="path">%appdata%\osu\rulesets</code><button id="copy">Copy</button></p>
-      <p class="fine">Moved your osu! folder? You find it in osu! under Settings, General, Installation.</p>
-    </li>
-    <li>
-      <h3>Start osu! and click the flame</h3>
-      <p>It is in the bar at the top, next to the other game modes.</p>
-      <img src="pictures/bar.png" width="420" height="58" alt="The bar of osu! with the flame marked">
-    </li>
-  </ol>
-  <table>
-    <tr><th>Needs</th><td>osu!lazer 2026.1223.1 or newer.</td></tr>
-    <tr><th>Update</th><td>Replace the old file with the new one. Your progress stays.</td></tr>
-    <tr><th>Remove</th><td>Delete the file. Your progress is kept in the folder “lumikiai” next to it, delete that too if you like.</td></tr>
-  </table>
-  <p class="more"><a href="https://github.com/Parato/lumikiai/releases/latest">Release notes and checksum</a> <a href="https://github.com/Parato/lumikiai/releases">Older versions</a> <a href="https://github.com/Parato/lumikiai">Source code</a></p>
-</section>
-
-<section id="faq" class="band faq">
-  <h2>FAQ</h2>
-  <div>
+  <div class="board wide" id="faq">
+    <h2>Questions</h2>
     <details data-soon open><summary>When does it come out?</summary><p>There is no date yet. The download will appear on this page.</p></details>
     <details><summary>Can I get banned for this?</summary><p>Lumikiai uses the folder that osu!lazer provides for custom rulesets. It never submits scores and does not touch your maps. Once per start it reads your own best scores from osu!, to see which mods you play. The code will be open too, so anyone can check that.</p></details>
     <details><summary>Am I good enough for it?</summary><p>Yes, if you can play a 1 star map. If you fail the same map three times, the game offers you an easier one.</p></details>
-    <details><summary>Will it play my own maps?</summary><p>You do not need any. In the settings you can allow maps you already have, and after the credits you can take any of them into a boss fight.</p></details>
-    <details data-later hidden><summary>The flame does not show up</summary><p>The file has to be directly in “rulesets”, not in a folder inside it, and its name must not contain “(1)”. osu! has to be closed while you copy it.</p></details>
+    <details><summary>How do I update or remove it?</summary><p>To update, replace the old file with the new one. Your progress stays. To remove it, delete the file. Your progress is kept in the folder “lumikiai” next to it, delete that too if you like.</p></details>
+    <details data-later hidden><summary>The flame does not show up</summary><p>The file has to be directly in “rulesets”, not in a folder inside it, and its name must not contain “(1)”. osu! has to be closed while you copy it. You need osu!lazer 2026.1223.1 or newer.</p></details>
     <details data-later hidden><summary>osu! has updated and it stopped working</summary><p>osu! itself keeps running. Look here for a new version, it usually follows soon.</p></details>
   </div>
-</section>
 
-<section class="end steps1 steps2" style="--next:#0a0c26">
-  <img src="pictures/alone.webp" width="1920" height="1010" loading="lazy" alt="Pip sits alone at the fire. The place beside him is empty.">
-  <p class="pip">There you are.<br>Sit down for a bit.</p>
-  <p class="go"><a class="get" data-get="Download for free" href="https://github.com/Parato/lumikiai">Tell me when it's out</a></p>
+  <div class="last">
+    <p class="pip">There you are.<br>Sit down for a bit.</p>
+    <p><a class="plank first large" data-get="Download" href="https://github.com/Parato/lumikiai">Tell me when it's out</a></p>
+  </div>
+  <footer>
+    <p><a href="https://github.com/Parato/lumikiai/issues/new/choose">Report a problem</a> <a href="https://github.com/Parato/lumikiai">GitHub</a> <a data-later hidden href="https://github.com/Parato/lumikiai/blob/main/ASSETS.md">Licences and credits</a></p>
+    <p>Lumikiai is a fan project. It is not made, endorsed or supported by osu! or ppy Pty Ltd.</p>
+  </footer>
 </section>
 
 </main>
 
-<footer>
-  <p><a href="https://github.com/Parato/lumikiai/issues/new/choose">Report a problem</a> <a href="https://github.com/Parato/lumikiai">GitHub</a> <a data-later hidden href="https://github.com/Parato/lumikiai/blob/main/ASSETS.md">Licences and credits</a></p>
-  <p>Lumikiai is a fan project. It is not made, endorsed or supported by osu! or ppy Pty Ltd.</p>
-</footer>
-
+<script src="carpenter.js"></script>
+<script src="world.js"></script>
 <script src="page.js"></script>
 </body>
 </html>
